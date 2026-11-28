@@ -782,7 +782,6 @@ mod golden_vector_tests {
 mod from_xdr_audit_tests {
     use super::*;
     use crate::entry::{build_charge_entry, ChargeParams, CredentialKind};
-    use stellar_xdr::ReadXdr;
 
     fn test_params() -> ChargeParams {
         ChargeParams {
