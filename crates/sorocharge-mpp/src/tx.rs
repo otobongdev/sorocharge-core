@@ -725,15 +725,14 @@ mod tests {
             _ => panic!(),
         };
         let mut auth = invoke_op.auth[0].clone();
-        let delegates_creds = SorobanCredentials::AddressWithDelegates(
-            SorobanAddressCredentialsWithDelegates {
+        let delegates_creds =
+            SorobanCredentials::AddressWithDelegates(SorobanAddressCredentialsWithDelegates {
                 address_credentials: match auth.credentials {
                     SorobanCredentials::Address(c) => c,
                     _ => panic!(),
                 },
                 delegates: VecM::default(),
-            },
-        );
+            });
         auth.credentials = delegates_creds;
         invoke_op.auth = vec![auth].try_into().unwrap();
         v1.tx.operations = vec![stellar_xdr::Operation {
